@@ -1,0 +1,180 @@
+# IoT健康监测系统 - 文件路径关联系统
+
+## 概述
+本文档提供了项目中所有文件的完整路径关联，帮助开发人员快速定位相关文件。
+
+## 一、用户前端负责人文件
+
+### 1.1 主负责页面文件
+| 功能模块 | 文件路径 | 关联文件 |
+|---------|---------|---------|
+| 健康总览 | [src/app/user/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/page.tsx) | [src/components/dashboard/health-score.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/health-score.tsx)<br>[src/components/dashboard/metric-card.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/metric-card.tsx)<br>[src/app/api/dashboard/route.js](file:///d:/IoT_health_new_projects/src/app/api/dashboard/route.js) |
+| 心率页面 | [src/app/user/heart-rate/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/heart-rate/page.tsx) | [src/components/dashboard/heart-rate-trend.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/heart-rate-trend.tsx)<br>[src/hooks/use-zoomable-time-chart.ts](file:///d:/IoT_health_new_projects/src/hooks/use-zoomable-time-chart.ts)<br>[src/app/api/health-records/route.js](file:///d:/IoT_health_new_projects/src/app/api/health-records/route.js) |
+| 血压页面 | [src/app/user/blood-pressure/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/blood-pressure/page.tsx) | [src/components/history/health-history-view.tsx](file:///d:/IoT_health_new_projects/src/components/history/health-history-view.tsx)<br>[src/app/api/health-records/route.js](file:///d:/IoT_health_new_projects/src/app/api/health-records/route.js) |
+| 血氧页面 | [src/app/user/blood-oxygen/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/blood-oxygen/page.tsx) | [src/components/history/health-history-view.tsx](file:///d:/IoT_health_new_projects/src/components/history/health-history-view.tsx)<br>[src/app/api/health-records/route.js](file:///d:/IoT_health_new_projects/src/app/api/health-records/route.js) |
+| 体温页面 | [src/app/user/body-temperature/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/body-temperature/page.tsx) | [src/components/history/health-history-view.tsx](file:///d:/IoT_health_new_projects/src/components/history/health-history-view.tsx)<br>[src/app/api/health-records/route.js](file:///d:/IoT_health_new_projects/src/app/api/health-records/route.js) |
+| 睡眠页面 | [src/app/user/sleep/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/sleep/page.tsx) | [src/components/dashboard/sleep-summary.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/sleep-summary.tsx)<br>[src/app/api/sleep-reports/route.js](file:///d:/IoT_health_new_projects/src/app/api/sleep-reports/route.js) |
+| 运动页面 | [src/app/user/exercise/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/exercise/page.tsx) | [src/components/dashboard/exercise-summary.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/exercise-summary.tsx)<br>[src/components/exercise/walking-summary.tsx](file:///d:/IoT_health_new_projects/src/components/exercise/walking-summary.tsx)<br>[src/app/api/exercise-reports/route.js](file:///d:/IoT_health_new_projects/src/app/api/exercise-reports/route.js) |
+| 压力情绪 | [src/app/user/stress-mood/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/stress-mood/page.tsx) | [src/app/api/stress-mood-reports/route.js](file:///d:/IoT_health_new_projects/src/app/api/stress-mood-reports/route.js) |
+| 血管评估 | [src/app/user/vascular-assessment/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/vascular-assessment/page.tsx) | [src/app/api/vascular-assessment-reports/route.js](file:///d:/IoT_health_new_projects/src/app/api/vascular-assessment-reports/route.js) |
+| 设备页面 | [src/app/user/devices/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/devices/page.tsx) | [src/app/api/devices/route.js](file:///d:/IoT_health_new_projects/src/app/api/devices/route.js) |
+| 报警页面 | [src/app/user/alarms/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/alarms/page.tsx) | [src/components/dashboard/alarm-summary.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/alarm-summary.tsx)<br>[src/app/api/alarm-records/route.js](file:///d:/IoT_health_new_projects/src/app/api/alarm-records/route.js) |
+| 设置页面 | [src/app/user/settings/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/settings/page.tsx) | [src/app/api/thresholds/route.js](file:///d:/IoT_health_new_projects/src/app/api/thresholds/route.js) |
+| 运动训练 | [src/app/user/sport-training/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/sport-training/page.tsx) | [src/app/api/exercise-records/route.js](file:///d:/IoT_health_new_projects/src/app/api/exercise-records/route.js) |
+| 正念呼吸 | [src/app/user/mindful-breathing/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/mindful-breathing/page.tsx) | - |
+
+### 1.2 主负责组件文件
+| 组件名称 | 文件路径 | 使用位置 |
+|---------|---------|---------|
+| 用户侧边栏 | [src/components/layout/user-sidebar.tsx](file:///d:/IoT_health_new_projects/src/components/layout/user-sidebar.tsx) | [src/app/user/layout.tsx](file:///d:/IoT_health_new_projects/src/app/user/layout.tsx) |
+| 通用侧边栏 | [src/components/layout/app-sidebar.tsx](file:///d:/IoT_health_new_projects/src/components/layout/app-sidebar.tsx) | [src/app/layout.tsx](file:///d:/IoT_health_new_projects/src/app/layout.tsx) |
+| 健康指标卡片 | [src/components/dashboard/metric-card.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/metric-card.tsx) | [src/app/user/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/page.tsx)<br>[src/app/admin/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/page.tsx) |
+| 健康评分组件 | [src/components/dashboard/health-score.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/health-score.tsx) | [src/app/user/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/page.tsx)<br>[src/app/admin/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/page.tsx) |
+| 健康洞察面板 | [src/components/dashboard/health-insight-panel.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/health-insight-panel.tsx) | [src/app/user/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/page.tsx)<br>[src/app/admin/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/page.tsx) |
+| 报警摘要组件 | [src/components/dashboard/alarm-summary.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/alarm-summary.tsx) | [src/app/user/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/page.tsx)<br>[src/app/admin/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/page.tsx) |
+| 心率趋势图 | [src/components/dashboard/heart-rate-trend.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/heart-rate-trend.tsx) | [src/app/user/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/page.tsx)<br>[src/app/admin/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/page.tsx) |
+| 健康历史视图 | [src/components/history/health-history-view.tsx](file:///d:/IoT_health_new_projects/src/components/history/health-history-view.tsx) | [src/app/user/blood-pressure/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/blood-pressure/page.tsx)<br>[src/app/admin/health-history/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/health-history/page.tsx) |
+
+### 1.3 主负责Hook文件
+| Hook名称 | 文件路径 | 使用位置 |
+|---------|---------|---------|
+| 图表缩放拖拽 | [src/hooks/use-zoomable-time-chart.ts](file:///d:/IoT_health_new_projects/src/hooks/use-zoomable-time-chart.ts) | [src/components/dashboard/heart-rate-trend.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/heart-rate-trend.tsx) |
+| 移动端判断 | [src/hooks/use-mobile.ts](file:///d:/IoT_health_new_projects/src/hooks/use-mobile.ts) | 多个响应式组件 |
+
+## 二、用户前端负责人补充注意文件
+
+### 2.1 全局文件
+| 文件类型 | 文件路径 | 作用 |
+|---------|---------|------|
+| 全局布局 | [src/app/layout.tsx](file:///d:/IoT_health_new_projects/src/app/layout.tsx) | 应用根布局，包含AppProvider |
+| 登录页面 | [src/app/login/page.tsx](file:///d:/IoT_health_new_projects/src/app/login/page.tsx) | 用户登录入口 |
+| 全局样式 | [src/app/globals.css](file:///d:/IoT_health_new_projects/src/app/globals.css) | Tailwind CSS全局样式 |
+
+### 2.2 UI组件目录
+| 组件类别 | 目录路径 | 重要组件 |
+|---------|---------|---------|
+| 基础UI | [src/components/ui/](file:///d:/IoT_health_new_projects/src/components/ui/) | Button, Card, Dialog, Form等 |
+
+### 2.3 工具函数
+| 文件路径 | 主要功能 |
+|---------|---------|
+| [src/lib/utils.ts](file:///d:/IoT_health_new_projects/src/lib/utils.ts) | cn函数（类名合并）、日期格式化等 |
+
+## 三、管理员前端负责人文件
+
+### 3.1 主负责页面文件
+| 功能模块 | 文件路径 | 关联文件 |
+|---------|---------|---------|
+| 管理员总览 | [src/app/admin/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/page.tsx) | [src/components/dashboard/health-score.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/health-score.tsx)<br>[src/app/api/dashboard/route.js](file:///d:/IoT_health_new_projects/src/app/api/dashboard/route.js) |
+| 人员管理 | [src/app/admin/persons/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/persons/page.tsx) | [src/app/api/persons/route.js](file:///d:/IoT_health_new_projects/src/app/api/persons/route.js) |
+| 设备管理 | [src/app/admin/devices/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/devices/page.tsx) | [src/app/api/devices/route.js](file:///d:/IoT_health_new_projects/src/app/api/devices/route.js) |
+| 报警管理 | [src/app/admin/alarms/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/alarms/page.tsx) | [src/app/api/alarm-records/route.js](file:///d:/IoT_health_new_projects/src/app/api/alarm-records/route.js) |
+| 健康历史 | [src/app/admin/health-history/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/health-history/page.tsx) | [src/components/history/health-history-view.tsx](file:///d:/IoT_health_new_projects/src/components/history/health-history-view.tsx) |
+| 睡眠管理 | [src/app/admin/sleep/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/sleep/page.tsx) | [src/app/api/sleep-reports/route.js](file:///d:/IoT_health_new_projects/src/app/api/sleep-reports/route.js) |
+| 运动管理 | [src/app/admin/exercise/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/exercise/page.tsx) | [src/app/api/exercise-reports/route.js](file:///d:/IoT_health_new_projects/src/app/api/exercise-reports/route.js) |
+| 压力情绪管理 | [src/app/admin/stress-mood/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/stress-mood/page.tsx) | [src/app/api/stress-mood-reports/route.js](file:///d:/IoT_health_new_projects/src/app/api/stress-mood-reports/route.js) |
+| 血管评估管理 | [src/app/admin/vascular-assessment/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/vascular-assessment/page.tsx) | [src/app/api/vascular-assessment-reports/route.js](file:///d:/IoT_health_new_projects/src/app/api/vascular-assessment-reports/route.js) |
+| 系统设置 | [src/app/admin/settings/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/settings/page.tsx) | [src/app/api/thresholds/route.js](file:///d:/IoT_health_new_projects/src/app/api/thresholds/route.js) |
+
+### 3.2 主负责组件文件
+| 组件名称 | 文件路径 | 使用位置 |
+|---------|---------|---------|
+| 管理员侧边栏 | [src/components/layout/admin-sidebar.tsx](file:///d:/IoT_health_new_projects/src/components/layout/admin-sidebar.tsx) | [src/app/admin/layout.tsx](file:///d:/IoT_health_new_projects/src/app/admin/layout.tsx) |
+| 步行运动汇总 | [src/components/exercise/walking-summary.tsx](file:///d:/IoT_health_new_projects/src/components/exercise/walking-summary.tsx) | [src/app/admin/exercise/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/exercise/page.tsx) |
+
+## 四、后端负责人文件
+
+### 4.1 API接口文件
+| 接口功能 | 文件路径 | 关联前端页面 |
+|---------|---------|-------------|
+| 健康总览数据 | [src/app/api/dashboard/route.js](file:///d:/IoT_health_new_projects/src/app/api/dashboard/route.js) | [src/app/user/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/page.tsx)<br>[src/app/admin/page.tsx](file:///d:/IoT_health_new_projects/src/app/admin/page.tsx) |
+| 健康记录 | [src/app/api/health-records/route.js](file:///d:/IoT_health_new_projects/src/app/api/health-records/route.js) | 心率、血压、血氧、体温页面 |
+| 模拟器控制 | [src/app/api/simulator/route.js](file:///d:/IoT_health_new_projects/src/app/api/simulator/route.js) | 模拟数据生成 |
+| 睡眠报告 | [src/app/api/sleep-reports/route.js](file:///d:/IoT_health_new_projects/src/app/api/sleep-reports/route.js) | 睡眠页面 |
+| 运动报告 | [src/app/api/exercise-reports/route.js](file:///d:/IoT_health_new_projects/src/app/api/exercise-reports/route.js) | 运动页面 |
+| 压力情绪报告 | [src/app/api/stress-mood-reports/route.js](file:///d:/IoT_health_new_projects/src/app/api/stress-mood-reports/route.js) | 压力情绪页面 |
+| 血管评估报告 | [src/app/api/vascular-assessment-reports/route.js](file:///d:/IoT_health_new_projects/src/app/api/vascular-assessment-reports/route.js) | 血管评估页面 |
+| AI健康总览 | [src/app/api/ai-health-overview/route.js](file:///d:/IoT_health_new_projects/src/app/api/ai-health-overview/route.js) | [src/components/dashboard/health-ai-insight.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/health-ai-insight.tsx) |
+| AI健康问答 | [src/app/api/ai-health-chat/route.js](file:///d:/IoT_health_new_projects/src/app/api/ai-health-chat/route.js) | [src/components/dashboard/health-ai-insight.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/health-ai-insight.tsx) |
+| AI模型列表 | [src/app/api/ai-models/route.js](file:///d:/IoT_health_new_projects/src/app/api/ai-models/route.js) | AI相关功能 |
+
+### 4.2 数据库文件
+| 文件功能 | 文件路径 | 作用 |
+|---------|---------|------|
+| 数据库统一入口 | [src/lib/db.js](file:///d:/IoT_health_new_projects/src/lib/db.js) | 数据库操作统一接口 |
+| JSON数据库核心 | [src/lib/db-json.js](file:///d:/IoT_health_new_projects/src/lib/db-json.js) | JSON文件存储实现 |
+| 统一数据库抽象 | [src/lib/db-unified.js](file:///d:/IoT_health_new_projects/src/lib/db-unified.js) | 数据库抽象层 |
+| 数据库配置管理 | [src/lib/database-manager.js](file:///d:/IoT_health_new_projects/src/lib/database-manager.js) | 数据库切换管理 |
+| 数据迁移处理 | [src/lib/data-migration.js](file:///d:/IoT_health_new_projects/src/lib/data-migration.js) | 数据迁移逻辑 |
+
+### 4.3 核心业务逻辑
+| 文件功能 | 文件路径 | 作用 |
+|---------|---------|------|
+| 健康数据模拟 | [src/lib/health-simulator.js](file:///d:/IoT_health_new_projects/src/lib/health-simulator.js) | 模拟健康数据生成 |
+| 健康告警生成 | [src/lib/health-alerts.js](file:///d:/IoT_health_new_projects/src/lib/health-alerts.js) | 报警规则和生成 |
+| AI运行时配置 | [src/lib/ai-runtime-config.js](file:///d:/IoT_health_new_projects/src/lib/ai-runtime-config.js) | AI模型配置 |
+
+### 4.4 服务端文件
+| 文件路径 | 作用 |
+|---------|------|
+| [src/server.ts](file:///d:/IoT_health_new_projects/src/server.ts) | 服务端启动入口 |
+
+## 五、配置文件
+
+### 5.1 项目配置
+| 文件路径 | 作用 |
+|---------|------|
+| [package.json](file:///d:/IoT_health_new_projects/package.json) | 项目依赖和脚本配置 |
+| [next.config.ts](file:///d:/IoT_health_new_projects/next.config.ts) | Next.js框架配置 |
+| [tsconfig.json](file:///d:/IoT_health_new_projects/tsconfig.json) | TypeScript配置 |
+
+## 六、快速查找指南
+
+### 6.1 按功能模块查找
+1. **健康评分计算**：
+   - 核心实现：[src/components/dashboard/health-score.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/health-score.tsx)
+   - 使用位置：[src/app/user/page.tsx](file:///d:/IoT_health_new_projects/src/app/user/page.tsx)（第292行）
+   - 数据接口：[src/app/api/dashboard/route.js](file:///d:/IoT_health_new_projects/src/app/api/dashboard/route.js)
+
+2. **图表交互**：
+   - Hook：[src/hooks/use-zoomable-time-chart.ts](file:///d:/IoT_health_new_projects/src/hooks/use-zoomable-time-chart.ts)
+   - 使用组件：[src/components/dashboard/heart-rate-trend.tsx](file:///d:/IoT_health_new_projects/src/components/dashboard/heart-rate-trend.tsx)
+
+3. **数据模拟**：
+   - 核心逻辑：[src/lib/health-simulator.js](file:///d:/IoT_health_new_projects/src/lib/health-simulator.js)
+   - 控制接口：[src/app/api/simulator/route.js](file:///d:/IoT_health_new_projects/src/app/api/simulator/route.js)
+
+### 6.2 按负责人查找
+- **用户前端**：主要关注 `src/app/user/` 和 `src/components/dashboard/`
+- **管理员前端**：主要关注 `src/app/admin/` 和 `src/components/layout/admin-sidebar.tsx`
+- **后端**：主要关注 `src/app/api/` 和 `src/lib/`
+
+### 6.3 按文件类型查找
+- **页面文件**：`src/app/**/page.tsx`
+- **组件文件**：`src/components/**/*.tsx`
+- **Hook文件**：`src/hooks/*.ts`
+- **API文件**：`src/app/api/**/route.js`
+- **工具文件**：`src/lib/*.{js,ts}`
+
+## 七、常见问题定位
+
+### 7.1 找不到文件怎么办？
+1. 使用VS Code的全局搜索（Ctrl+Shift+F）
+2. 检查文件是否在正确的目录下
+3. 确认文件扩展名是否正确（.tsx、.ts、.js）
+
+### 7.2 文件关联不清晰？
+1. 查看本文档的关联表格
+2. 检查文件的导入语句（import）
+3. 查看文件的使用位置
+
+### 7.3 需要修改某个功能？
+1. 先找到对应的功能模块
+2. 查看关联的文件列表
+3. 按照依赖关系依次修改
+
+---
+
+**最后更新**：2026-06-25  
+**维护者**：系统自动生成  
+**备注**：本文档会根据项目结构变化自动更新

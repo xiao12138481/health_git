@@ -1,0 +1,545 @@
+# 物联网健康监测系统 - 设计文档与代码查找指南
+
+## 目录
+- [项目概述](#项目概述)
+- [技术架构](#技术架构)
+- [团队分工](#团队分工)
+- [功能模块说明](#功能模块说明)
+- [代码查找索引](#代码查找索引)
+- [关键文件说明](#关键文件说明)
+
+---
+
+## 项目概述
+
+### 项目简介
+本项目是一个基于 Next.js 的物联网健康监测系统，支持用户端和管理员端两种角色，实现健康数据监测、睡眠分析、运动记录、报警管理等功能。
+
+### 技术栈
+- **前端框架**: Next.js 16 (App Router)
+- **UI 组件**: shadcn/ui + Radix UI
+- **样式**: Tailwind CSS 4
+- **数据库**: JSON 文件存储 (开发阶段)
+- **语言**: TypeScript + JavaScript
+
+---
+
+## 技术架构
+
+### 目录结构
+
+```
+d:\IoT_health_new_projects\
+├── src/
+│   ├── app/                    # 应用路由目录
+│   │   ├── user/              # 用户端页面 (用户前端开发)
+│   │   ├── admin/             # 管理员端页面 (管理员前端开发)
+│   │   ├── api/               # API 路由 (后端开发)
+│   │   ├── login/             # 登录页面
+│   │   └── ...
+│   ├── components/            # 组件目录
+│   │   ├── ui/                # UI 组件库
+│   │   ├── dashboard/         # 仪表板组件 (共享)
+│   │   └── layout/            # 布局组件
+│   ├── lib/                   # 工具库 (后端核心)
+│   │   ├── db-json.js         # ⭐ 数据库核心文件
+│   │   ├── health-alerts.js   # 报警逻辑
+│   │   ├── health-simulator.js # 数据模拟
+│   │   └── utils.ts
+│   └── storage/               # 存储层
+└── package.json
+```
+
+---
+
+## 团队分工
+
+### 分工方案：按角色分工
+
+| 角色 | 负责人 | 负责范围 |
+|------|--------|---------|
+| **用户前端** | 开发人员A | `src/app/user/` 下所有页面，用户端交互逻辑 |
+| **管理员前端** | 开发人员B | `src/app/admin/` 下所有页面，管理员端交互逻辑 |
+| **后端** | 开发人员C | `src/app/api/` 所有路由，`src/lib/` 核心逻辑，数据库操作 |
+
+---
+
+### 详细分工说明
+
+#### 1. 用户前端 (开发人员A)
+**负责目录**: `src/app/user/`
+
+**主要功能页面**:
+| 页面路径 | 功能描述 |
+|---------|---------|
+| `src/app/user/page.tsx` | 用户仪表板 - 健康总览 |
+| `src/app/user/alarms/page.tsx` | 报警记录 - 查看和处理报警 |
+| `src/app/user/heart-rate/page.tsx` | 心率监测 - 心率数据展示 |
+| `src/app/user/blood-pressure/page.tsx` | 血压监测 - 血压数据展示 |
+| `src/app/user/blood-oxygen/page.tsx` | 血氧监测 - 血氧数据展示 |
+| `src/app/user/body-temperature/page.tsx` | 体温监测 - 体温数据展示 |
+| `src/app/user/sleep/page.tsx` | 睡眠分析 - 睡眠数据和报告 |
+| `src/app/user/exercise/page.tsx` | 运动记录 - 运动数据统计 |
+| `src/app/user/sport-training/page.tsx` | 专项运动 - 运动训练记录 |
+| `src/app/user/stress-mood/page.tsx` | 压力情绪 - 压力和情绪监测 |
+| `src/app/user/vascular-assessment/page.tsx` | 血管评估 - 血管健康评估 |
+| `src/app/user/devices/page.tsx` | 我的设备 - 查看绑定设备 |
+| `src/app/user/health-history/page.tsx` | 健康历史 - 历史数据查询 |
+| `src/app/user/mindful-breathing/page.tsx` | 正念呼吸 - 呼吸训练功能 |
+| `src/app/user/settings/page.tsx` | 用户设置 - 个人偏好配置 |
+
+**共享组件**: `src/components/dashboard/` (与管理员端共用)
+
+---
+
+#### 2. 管理员前端 (开发人员B)
+**负责目录**: `src/app/admin/`
+
+**主要功能页面**:
+| 页面路径 | 功能描述 |
+|---------|---------|
+| `src/app/admin/page.tsx` | 管理员仪表板 - 健康总览 |
+| `src/app/admin/alarms/page.tsx` | 报警管理 - 管理所有报警 |
+| `src/app/admin/heart-rate/page.tsx` | 心率监测 - 心率数据展示 |
+| `src/app/admin/blood-pressure/page.tsx` | 血压监测 - 血压数据展示 |
+| `src/app/admin/blood-oxygen/page.tsx` | 血氧监测 - 血氧数据展示 |
+| `src/app/admin/body-temperature/page.tsx` | 体温监测 - 体温数据展示 |
+| `src/app/admin/sleep/page.tsx` | 睡眠分析 - 睡眠数据和报告 |
+| `src/app/admin/exercise/page.tsx` | 运动记录 - 运动数据统计 |
+| `src/app/admin/sport-training/page.tsx` | 专项运动 - 运动训练记录 |
+| `src/app/admin/stress-mood/page.tsx` | 压力情绪 - 压力和情绪监测 |
+| `src/app/admin/vascular-assessment/page.tsx` | 血管评估 - 血管健康评估 |
+| `src/app/admin/health-history/page.tsx` | 健康历史 - 历史数据查询 |
+| `src/app/admin/persons/page.tsx` | ⭐ 人员管理 - 管理被监测人员 |
+| `src/app/admin/devices/page.tsx` | ⭐ 设备管理 - 管理监测设备 |
+| `src/app/admin/settings/page.tsx` | ⭐ 系统设置 - 系统参数配置 |
+
+**管理员独有功能**:
+- 人员管理 (新增、编辑、删除被监测人员)
+- 设备管理 (设备绑定、状态管理)
+- 系统设置 (报警阈值配置)
+- 人员切换功能
+
+---
+
+#### 3. 后端 (开发人员C)
+**负责目录**:
+- `src/app/api/` - API 路由
+- `src/lib/` - 核心业务逻辑
+- `src/storage/` - 存储层
+
+**主要 API 路由**:
+| API 路径 | 功能描述 | 方法 |
+|---------|---------|------|
+| `api/login/route.js` | 用户登录认证 | POST |
+| `api/dashboard/route.js` | 仪表板数据 | GET |
+| `api/persons/route.js` | 人员管理 | GET, POST, PUT, DELETE |
+| `api/devices/route.js` | 设备管理 | GET, POST, PUT, DELETE |
+| `api/health-records/route.js` | 健康记录 | GET, POST |
+| `api/alarm-records/route.js` | 报警记录 | GET, PUT |
+| `api/sleep-records/route.js` | 睡眠记录 | GET, POST |
+| `api/sleep-reports/route.js` | 睡眠报告 | GET, POST |
+| `api/exercise-records/route.js` | 运动记录 | GET, POST |
+| `api/exercise-reports/route.js` | 运动报告 | GET, POST |
+| `api/stress-mood/route.js` | 压力情绪 | GET, POST |
+| `api/stress-mood-reports/route.js` | 压力情绪报告 | GET, POST |
+| `api/vascular-assessments/route.js` | 血管评估 | GET, POST |
+| `api/vascular-assessment-reports/route.js` | 血管评估报告 | GET, POST |
+| `api/thresholds/route.js` | 阈值配置 | GET, PUT |
+| `api/health-history/route.js` | 健康历史 | GET |
+| `api/seed/route.js` | 数据初始化 | POST |
+| `api/simulator/route.js` | 数据模拟 | POST |
+| `api/ai-health-chat/route.js` | AI 健康对话 | POST |
+| `api/ai-health-overview/route.js` | AI 健康概览 | GET |
+| `api/ai-models/route.js` | AI 模型管理 | GET |
+
+**核心库文件**:
+| 文件路径 | 功能描述 |
+|---------|---------|
+| `src/lib/db-json.js` | ⭐⭐⭐ JSON 数据库 - 所有数据操作 |
+| `src/lib/health-alerts.js` | 健康报警生成逻辑 |
+| `src/lib/health-simulator.js` | 健康数据模拟器 |
+| `src/lib/database-manager.js` | 数据库管理工具 |
+| `src/lib/ai-runtime-config.js` | AI 运行时配置 |
+
+---
+
+## 功能模块说明
+
+### 1. 用户认证模块
+**功能**: 用户登录、角色权限控制
+**相关文件**:
+- 前端: `src/app/login/page.tsx`
+- API: `src/app/api/login/route.js`
+- 数据库: `src/lib/db-json.js` (users 对象)
+
+---
+
+### 2. 健康监测模块
+**功能**: 心率、血压、血氧、体温等数据监测
+**相关文件**:
+- 用户端: `src/app/user/[监测类型]/page.tsx`
+- 管理员端: `src/app/admin/[监测类型]/page.tsx`
+- API: `src/app/api/health-records/route.js`
+- 数据库: `src/lib/db-json.js` (healthRecords 对象)
+
+---
+
+### 3. 报警管理模块
+**功能**: 报警生成、展示、确认
+**相关文件**:
+- 用户端: `src/app/user/alarms/page.tsx`
+- 管理员端: `src/app/admin/alarms/page.tsx`
+- API: `src/app/api/alarm-records/route.js`
+- 报警逻辑: `src/lib/health-alerts.js`
+- 数据库: `src/lib/db-json.js` (alarms 对象)
+
+---
+
+### 4. 睡眠分析模块
+**功能**: 睡眠记录、睡眠阶段、睡眠报告
+**相关文件**:
+- 用户端: `src/app/user/sleep/page.tsx`
+- 管理员端: `src/app/admin/sleep/page.tsx`
+- API: `src/app/api/sleep-records/route.js`, `src/app/api/sleep-reports/route.js`
+- 数据库: `src/lib/db-json.js` (sleepRecords, sleepReports, sleepSessions, sleepStageEvents)
+
+---
+
+### 5. 运动记录模块
+**功能**: 运动数据记录、运动报告
+**相关文件**:
+- 用户端: `src/app/user/exercise/page.tsx`, `src/app/user/sport-training/page.tsx`
+- 管理员端: `src/app/admin/exercise/page.tsx`, `src/app/admin/sport-training/page.tsx`
+- API: `src/app/api/exercise-records/route.js`, `src/app/api/exercise-reports/route.js`
+- 数据库: `src/lib/db-json.js` (exerciseRecords, exerciseReports)
+
+---
+
+### 6. 人员管理模块 (管理员独有)
+**功能**: 新增、编辑、删除、查询被监测人员
+**相关文件**:
+- 前端: `src/app/admin/persons/page.tsx`
+- API: `src/app/api/persons/route.js`
+- 数据库: `src/lib/db-json.js` (monitoredPersons 对象)
+
+---
+
+### 7. 设备管理模块 (管理员独有)
+**功能**: 设备信息管理、设备绑定、状态监控
+**相关文件**:
+- 前端: `src/app/admin/devices/page.tsx`
+- API: `src/app/api/devices/route.js`
+- 数据库: `src/lib/db-json.js` (devices 对象)
+
+---
+
+### 8. AI 功能模块
+**功能**: AI 健康对话、AI 健康概览
+**相关文件**:
+- API: `src/app/api/ai-health-chat/route.js`, `src/app/api/ai-health-overview/route.js`
+- 配置: `src/lib/ai-runtime-config.js`
+
+---
+
+## 代码查找索引
+
+### 快速查找法则
+
+| 你要找什么 | 去哪里找 | 提示关键词 |
+|----------|---------|-----------|
+| **用户端页面** | `src/app/user/[功能名]/page.tsx` | 文件夹名就是功能名 |
+| **管理员端页面** | `src/app/admin/[功能名]/page.tsx` | 文件夹名就是功能名 |
+| **API 接口** | `src/app/api/[功能名]/route.js` | fetch('/api/xxx') 中的 xxx |
+| **数据库操作** | `src/lib/db-json.js` | 搜索 `db.xxx.` |
+| **UI 组件** | `src/components/ui/` | 看 import 语句 |
+| **仪表板组件** | `src/components/dashboard/` | MetricCard, HealthScore 等 |
+| **布局组件** | `src/components/layout/` | Header, Sidebar 等 |
+
+---
+
+### 功能-文件映射表
+
+#### 用户端功能查找
+| 功能 | 前端页面 | API 路由 | 数据库操作 |
+|------|---------|---------|----------|
+| 用户登录 | `src/app/login/page.tsx` | `api/login/route.js` | `db.users` |
+| 用户仪表板 | `src/app/user/page.tsx` | `api/dashboard/route.js` | 多个 |
+| 心率监测 | `src/app/user/heart-rate/page.tsx` | `api/health-records/route.js` | `db.healthRecords` |
+| 血压监测 | `src/app/user/blood-pressure/page.tsx` | `api/health-records/route.js` | `db.healthRecords` |
+| 血氧监测 | `src/app/user/blood-oxygen/page.tsx` | `api/health-records/route.js` | `db.healthRecords` |
+| 体温监测 | `src/app/user/body-temperature/page.tsx` | `api/health-records/route.js` | `db.healthRecords` |
+| 睡眠分析 | `src/app/user/sleep/page.tsx` | `api/sleep-records/route.js` | `db.sleepRecords` |
+| 运动记录 | `src/app/user/exercise/page.tsx` | `api/exercise-records/route.js` | `db.exerciseRecords` |
+| 压力情绪 | `src/app/user/stress-mood/page.tsx` | `api/stress-mood/route.js` | `db.stressMoodRecords` |
+| 血管评估 | `src/app/user/vascular-assessment/page.tsx` | `api/vascular-assessments/route.js` | `db.vascularAssessments` |
+| 报警记录 | `src/app/user/alarms/page.tsx` | `api/alarm-records/route.js` | `db.alarms` |
+| 我的设备 | `src/app/user/devices/page.tsx` | `api/devices/route.js` | `db.devices` |
+| 正念呼吸 | `src/app/user/mindful-breathing/page.tsx` | (纯前端) | - |
+| 用户设置 | `src/app/user/settings/page.tsx` | `api/thresholds/route.js` | `db.thresholds` |
+| 健康历史 | `src/app/user/health-history/page.tsx` | `api/health-history/route.js` | `db.healthRecords` |
+
+#### 管理员端功能查找
+| 功能 | 前端页面 | API 路由 | 数据库操作 |
+|------|---------|---------|----------|
+| 管理员仪表板 | `src/app/admin/page.tsx` | `api/dashboard/route.js` | 多个 |
+| 人员管理 ⭐ | `src/app/admin/persons/page.tsx` | `api/persons/route.js` | `db.monitoredPersons` |
+| 设备管理 ⭐ | `src/app/admin/devices/page.tsx` | `api/devices/route.js` | `db.devices` |
+| 系统设置 ⭐ | `src/app/admin/settings/page.tsx` | `api/thresholds/route.js` | `db.thresholds` |
+| 报警管理 | `src/app/admin/alarms/page.tsx` | `api/alarm-records/route.js` | `db.alarms` |
+| 心率监测 | `src/app/admin/heart-rate/page.tsx` | `api/health-records/route.js` | `db.healthRecords` |
+| 血压监测 | `src/app/admin/blood-pressure/page.tsx` | `api/health-records/route.js` | `db.healthRecords` |
+| 血氧监测 | `src/app/admin/blood-oxygen/page.tsx` | `api/health-records/route.js` | `db.healthRecords` |
+| 体温监测 | `src/app/admin/body-temperature/page.tsx` | `api/health-records/route.js` | `db.healthRecords` |
+| 睡眠分析 | `src/app/admin/sleep/page.tsx` | `api/sleep-records/route.js` | `db.sleepRecords` |
+| 运动记录 | `src/app/admin/exercise/page.tsx` | `api/exercise-records/route.js` | `db.exerciseRecords` |
+| 压力情绪 | `src/app/admin/stress-mood/page.tsx` | `api/stress-mood/route.js` | `db.stressMoodRecords` |
+| 血管评估 | `src/app/admin/vascular-assessment/page.tsx` | `api/vascular-assessments/route.js` | `db.vascularAssessments` |
+| 健康历史 | `src/app/admin/health-history/page.tsx` | `api/health-history/route.js` | `db.healthRecords` |
+
+#### API 接口查找
+| API 功能 | 文件路径 | HTTP 方法 |
+|---------|---------|----------|
+| 登录认证 | `src/app/api/login/route.js` | POST |
+| 仪表板数据 | `src/app/api/dashboard/route.js` | GET |
+| 人员管理 | `src/app/api/persons/route.js` | GET, POST, PUT, DELETE |
+| 设备管理 | `src/app/api/devices/route.js` | GET, POST, PUT, DELETE |
+| 健康记录 | `src/app/api/health-records/route.js` | GET, POST |
+| 报警记录 | `src/app/api/alarm-records/route.js` | GET, PUT |
+| 睡眠记录 | `src/app/api/sleep-records/route.js` | GET, POST |
+| 睡眠报告 | `src/app/api/sleep-reports/route.js` | GET, POST |
+| 运动记录 | `src/app/api/exercise-records/route.js` | GET, POST |
+| 运动报告 | `src/app/api/exercise-reports/route.js` | GET, POST |
+| 压力情绪 | `src/app/api/stress-mood/route.js` | GET, POST |
+| 压力情绪报告 | `src/app/api/stress-mood-reports/route.js` | GET, POST |
+| 血管评估 | `src/app/api/vascular-assessments/route.js` | GET, POST |
+| 血管评估报告 | `src/app/api/vascular-assessment-reports/route.js` | GET, POST |
+| 阈值配置 | `src/app/api/thresholds/route.js` | GET, PUT |
+| 健康历史 | `src/app/api/health-history/route.js` | GET |
+| 数据初始化 | `src/app/api/seed/route.js` | POST |
+| 数据模拟 | `src/app/api/simulator/route.js` | POST |
+| AI 健康对话 | `src/app/api/ai-health-chat/route.js` | POST |
+| AI 健康概览 | `src/app/api/ai-health-overview/route.js` | GET |
+| AI 模型管理 | `src/app/api/ai-models/route.js` | GET |
+
+---
+
+### 按钮/功能代码查找示例
+
+#### 示例1: 报警确认按钮
+**查找步骤**:
+1. 页面: `src/app/user/alarms/page.tsx`
+2. 搜索: `handleAcknowledge` 函数
+3. API: `fetch('/api/alarm-records', { method: 'PUT' })`
+4. 后端: `src/app/api/alarm-records/route.js` (PUT 函数)
+5. 数据库: `src/lib/db-json.js` (db.alarms.acknowledge)
+
+**具体位置**:
+```
+前端: src/app/user/alarms/page.tsx:115-124
+后端: src/app/api/alarm-records/route.js:73-102
+数据库: src/lib/db-json.js:913-924
+```
+
+---
+
+#### 示例2: 新增设备按钮
+**查找步骤**:
+1. 页面: `src/app/admin/devices/page.tsx`
+2. 搜索: `handleAddDevice` 或相关函数
+3. API: `fetch('/api/devices', { method: 'POST' })`
+4. 后端: `src/app/api/devices/route.js` (POST 函数)
+5. 数据库: `src/lib/db-json.js` (db.devices.insert)
+
+**具体位置**:
+```
+前端: src/app/admin/devices/page.tsx
+后端: src/app/api/devices/route.js:149-182
+数据库: src/lib/db-json.js:506-523
+```
+
+---
+
+#### 示例3: 心率数据展示
+**查找步骤**:
+1. 组件: `src/components/dashboard/heart-rate-trend.tsx`
+2. 页面: `src/app/user/heart-rate/page.tsx` 或 `src/app/admin/heart-rate/page.tsx`
+3. API: `fetch('/api/health-records')`
+4. 数据库: `src/lib/db-json.js` (db.healthRecords)
+
+**具体位置**:
+```
+组件: src/components/dashboard/heart-rate-trend.tsx
+API: src/app/api/health-records/route.js
+数据库: src/lib/db-json.js:718-862
+```
+
+---
+
+## 关键文件说明
+
+### ⭐⭐⭐ 最重要的3个文件
+
+#### 1. 数据库核心: `src/lib/db-json.js`
+**重要性**: 所有数据操作都在这里！
+**主要对象**:
+| 对象名 | 功能 |
+|--------|------|
+| `db.monitoredPersons` | 被监测人员管理 |
+| `db.users` | 用户账户管理 |
+| `db.devices` | 设备管理 |
+| `db.healthRecords` | 健康记录存储 |
+| `db.alarms` | 报警记录管理 |
+| `db.sleepRecords` | 睡眠记录 |
+| `db.sleepSessions` | 睡眠会话 |
+| `db.sleepStageEvents` | 睡眠阶段事件 |
+| `db.sleepReports` | 睡眠报告 |
+| `db.exerciseRecords` | 运动记录 |
+| `db.exerciseReports` | 运动报告 |
+| `db.stressMoodRecords` | 压力情绪记录 |
+| `db.stressMoodReports` | 压力情绪报告 |
+| `db.vascularAssessments` | 血管评估 |
+| `db.vascularAssessmentReports` | 血管评估报告 |
+| `db.thresholds` | 报警阈值配置 |
+
+**主要函数**:
+- `initDB()` - 初始化数据库
+- `saveDB()` - 保存数据库 (line 283)
+- 各个对象的 `insert()`, `getById()`, `update()`, `delete()` 等方法
+
+---
+
+#### 2. 应用状态管理: `src/components/layout/app-provider.tsx`
+**重要性**: 全局状态管理，人员切换，报警通知
+**主要功能**:
+- 人员列表管理
+- 当前人员切换
+- 报警计数和通知
+- 报警弹窗
+- 浏览器通知
+
+---
+
+#### 3. 认证管理: `src/components/layout/auth-provider.tsx`
+**重要性**: 用户登录状态，角色权限控制
+**主要功能**:
+- 用户登录/登出
+- 用户信息管理
+- 角色权限判断
+
+---
+
+### 仪表板共享组件
+**位置**: `src/components/dashboard/`
+
+| 组件文件 | 功能描述 |
+|---------|---------|
+| `metric-card.tsx` | 指标卡片 - 展示心率、血氧等指标 |
+| `health-score.tsx` | 健康评分 - 综合健康评分展示 |
+| `heart-rate-trend.tsx` | 心率趋势 - 心率曲线图 |
+| `sleep-summary.tsx` | 睡眠摘要 - 睡眠数据汇总 |
+| `alarm-summary.tsx` | 报警摘要 - 报警列表展示 |
+| `exercise-summary.tsx` | 运动摘要 - 运动数据汇总 |
+| `health-ai-insight.tsx` | AI 健康洞察 - AI 分析展示 |
+| `health-insight-panel.tsx` | 健康洞察面板 |
+
+---
+
+### 布局组件
+**位置**: `src/components/layout/`
+
+| 组件文件 | 功能描述 |
+|---------|---------|
+| `header.tsx` | 管理员头部 - 包含人员切换器 |
+| `user-header.tsx` | 用户头部 - 简化版头部 |
+| `admin-sidebar.tsx` | 管理员侧边栏导航 |
+| `app-provider.tsx` | 应用状态提供者 |
+| `auth-provider.tsx` | 认证状态提供者 |
+
+---
+
+### UI 组件库
+**位置**: `src/components/ui/`
+- 基于 shadcn/ui 的组件库
+- 包含 Button, Card, Dialog, Input, Select 等基础组件
+
+---
+
+## 答辩时的查找技巧
+
+### 老师问「这个功能代码在哪？」
+**标准回答**:
+> "这个功能分为三部分：
+> 1. **前端页面** 在 `src/app/[user/admin]/[功能名]/page.tsx`
+> 2. **API 接口** 在 `src/app/api/[功能名]/route.js`
+> 3. **数据库操作** 在 `src/lib/db-json.js`"
+
+---
+
+### 快速查找三步骤
+| 步骤 | 查找内容 | 位置 |
+|------|---------|------|
+| 1 | 界面/按钮 | `src/app/[user/admin]/功能名/page.tsx` |
+| 2 | 数据接口 | `src/app/api/功能名/route.js` |
+| 3 | 数据存储 | `src/lib/db-json.js` |
+
+---
+
+### 记住这句话
+> **页面在 user/admin 下，API 在 api 下，数据库在 lib/db-json.js！**
+
+---
+
+## 附录
+
+### 文件速查表 (打印版)
+
+```
+┌──────────────────────────────────────┬─────────────────────────────────────┐
+│           前端页面                   │           API/后端                  │
+├──────────────────────────────────────┼─────────────────────────────────────┤
+│ src/app/login/page.tsx               │ src/app/api/login/route.js         │
+│ src/app/user/page.tsx                │ src/app/api/dashboard/route.js     │
+│ src/app/admin/page.tsx               │ src/app/api/persons/route.js       │
+│ src/app/admin/persons/page.tsx       │ src/app/api/devices/route.js       │
+│ src/app/admin/devices/page.tsx       │ src/app/api/health-records/route.js│
+│ src/app/[user/admin]/alarms/page.tsx │ src/app/api/alarm-records/route.js │
+│ src/app/[user/admin]/sleep/page.tsx  │ src/app/api/sleep-records/route.js │
+│ ... (其他页面类似)                   │ ... (其他 API 类似)                 │
+│                                      │                                     │
+│           共享组件                   │           核心库                    │
+├──────────────────────────────────────┼─────────────────────────────────────┤
+│ src/components/dashboard/            │ src/lib/db-json.js ⭐⭐⭐          │
+│ src/components/layout/               │ src/lib/health-alerts.js            │
+│ src/components/ui/                   │ src/lib/health-simulator.js         │
+└──────────────────────────────────────┴─────────────────────────────────────┘
+```
+
+---
+
+### 数据库对象速查
+
+```javascript
+// src/lib/db-json.js 中的主要对象
+db.monitoredPersons      // 人员
+db.users                 // 用户账户
+db.devices               // 设备
+db.healthRecords         // 健康记录
+db.alarms                // 报警
+db.sleepRecords          // 睡眠记录
+db.sleepSessions         // 睡眠会话
+db.sleepStageEvents      // 睡眠阶段
+db.sleepReports          // 睡眠报告
+db.exerciseRecords       // 运动记录
+db.exerciseReports       // 运动报告
+db.stressMoodRecords     // 压力情绪记录
+db.stressMoodReports     // 压力情绪报告
+db.vascularAssessments   // 血管评估
+db.vascularAssessmentReports  // 血管评估报告
+db.thresholds            // 阈值配置
+```
+
+---
+
+*文档版本: 1.0*
+*最后更新: 2026-06-24*
